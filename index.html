@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gutmora | Personalized Gut Health & Clinical Diet Consultation</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            orange: '#FF8200',
+                            orangeDark: '#E67300',
+                            orangeLight: '#FFF5EB',
+                            green: '#22C55E',
+                            greenDark: '#16A34A',
+                            greenLight: '#ECFDF5',
+                            charcoal: '#111827',
+                            surface: '#F9FAF9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle animations and scrollbar styling */
+        body {
+            background-color: #F9FAF9;
+            color: #111827;
+            overflow-x: hidden;
+        }
+        .view-transition {
+            animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Custom Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #22C55E;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            cursor: pointer;
+            margin-top: -7px;
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #E5E7EB;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-orange/20 selection:text-brand-charcoal">
+
+    <!-- ===================================================================== -->
+    <!-- TOP GLOBAL MODE SWITCHER & BRAND HEADER                               -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between py-3 sm:h-20 gap-3">
+                
+                <!-- Custom Brand Logo SVG + Wordmark inspired by Gutmora Logo -->
+                <a href="#" onclick="switchView('website'); return false;" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="relative w-12 h-12 flex items-center justify-center bg-white rounded-2xl border border-gray-100 shadow-sm group-hover:shadow transition-all">
+                        <!-- Custom SVG Emblem: Striped Isometric Orange Cube + Leafy Green Ring -->
+                        <svg viewBox="0 0 100 100" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Isometric Striped Cube (Orange #FF8200) -->
+                            <!-- Left Face Vertical Stripes -->
+                            <g stroke="#FF8200" stroke-width="3.2" stroke-linecap="round">
+                                <line x1="24" y1="46" x2="24" y2="72" />
+                                <line x1="30" y1="43" x2="30" y2="75" />
+                                <line x1="36" y1="40" x2="36" y2="78" />
+                                <line x1="42" y1="37" x2="42" y2="81" />
+                                <line x1="48" y1="34" x2="48" y2="84" />
+                            </g>
+                            <!-- Right Face Horizontal-Angled Stripes -->
+                            <g stroke="#FF8200" stroke-width="3.2" stroke-linecap="round">
+                                <line x1="52" y1="34" x2="76" y2="46" />
+                                <line x1="52" y1="41" x2="76" y2="53" />
+                                <line x1="52" y1="48" x2="76" y2="60" />
+                                <line x1="52" y1="55" x2="76" y2="67" />
+                                <line x1="52" y1="62" x2="76" y2="74" />
+                            </g>
+                            <!-- Bottom Diamond Stripes -->
+                            <g stroke="#FF8200" stroke-width="3" stroke-linecap="round">
+                                <line x1="31" y1="78" x2="50" y2="88" />
+                                <line x1="38" y1="74" x2="57" y2="84" />
+                                <line x1="45" y1="70" x2="64" y2="80" />
+                                <line x1="52" y1="66" x2="71" y2="76" />
+                            </g>
+                            <!-- Leafy Green 'O' Accent Badge at Top Right -->
+                            <circle cx="71" cy="23" r="11" fill="#FFFFFF" stroke="#22C55E" stroke-width="4" />
+                            <path d="M71 12C73 6 79 4 82 5C82 9 79 13 73 14" fill="#22C55E" />
+                            <path d="M68 12C65 7 60 6 58 8C59 11 63 13 67 13" fill="#16A34A" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-center tracking-tight font-display font-extrabold text-2xl text-brand-charcoal leading-none">
+                            <span>Gutm</span>
+                            <span class="relative inline-flex items-center justify-center text-brand-green mx-[1px]">
+                                o
+                                <!-- Tiny Leaf Sprout over the 'o' -->
+                                <svg class="w-3.5 h-3.5 -top-2 -right-1 absolute text-brand-green" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"/>
+                                </svg>
+                            </span>
+                            <span>ra</span>
+                        </div>
+                        <span class="text-[11px] font-semibold uppercase tracking-widest text-gray-500 mt-0.5">Clinical Gut Nutrition</span>
+                    </div>
+                </a>
+
+                <!-- Central Interactive Prototype Toggle Pill -->
+                <div class="bg-gray-100 p-1.5 rounded-2xl flex items-center border border-gray-200/70 shadow-inner w-full sm:w-auto justify-center">
+                    <button id="btn-view-website" onclick="switchView('website')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 bg-white text-brand-charcoal shadow-sm">
+                        <i data-lucide="globe" class="w-4 h-4 text-brand-orange"></i>
+                        <span>Brand Website</span>
+                    </button>
+                    <button id="btn-view-app" onclick="switchView('app')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200 text-gray-600 hover:text-brand-charcoal">
+                        <i data-lucide="smartphone" class="w-4 h-4 text-brand-green"></i>
+                        <span>Client App Prototype</span>
+                        <span class="hidden md:inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-brand-green/15 text-brand-greenDark">LIVE</span>
+                    </button>
+                </div>
+
+                <!-- Quick Action CTA (Desktop) -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <button onclick="openBookingModal('Gut Health & Microbiome Reset')" class="bg-brand-orange hover:bg-brand-orangeDark text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-sm hover:shadow transition-all flex items-center gap-2 cursor-pointer">
+                        <span>Book 1-on-1 Consult</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: PUBLIC BRAND WEBSITE                                          -->
+    <!-- ===================================================================== -->
+    <main id="view-website" class="view-transition">
+
+        <!-- HERO SECTION -->
+        <section class="relative overflow-hidden bg-white pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-gray-100">
+            <!-- Subtle decorative background circles -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-orange/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute top-40 -left-24 w-80 h-80 bg-brand-green/5 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Copy Column -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-greenLight border border-brand-green/20 text-brand-greenDark text-xs sm:text-sm font-bold mb-6">
+                            <span class="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
+                            <span>Evidence-Based Clinical Dietetics & Microbiome Care</span>
+                        </div>
+
+                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-brand-charcoal tracking-tight leading-[1.12] mb-6">
+                            Heal Your Gut, <br class="hidden sm:inline">
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-amber-500">Transform Your Life.</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                            Stop guessing with generic fad diets. Work 1-on-1 with certified Gutmora clinical dietitians to resolve bloating, balance hormones, and rebuild sustainable metabolic energy using real, home-cooked foods.
+                        </p>
+
+                        <!-- Primary & Secondary CTAs -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+                            <button onclick="openBookingModal('Gut Health & Microbiome Reset')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-brand-orange hover:bg-brand-orangeDark text-white font-bold text-base shadow-lg shadow-brand-orange/25 hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5 cursor-pointer">
+                                <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                                <span>Book Your Consultation</span>
+                            </button>
+                            <button onclick="switchView('app')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-gray-50 text-brand-charcoal border-2 border-gray-200 hover:border-brand-green font-bold text-base transition-all flex items-center justify-center gap-2.5 cursor-pointer">
+                                <i data-lucide="smartphone" class="w-5 h-5 text-brand-green"></i>
+                                <span>Explore Client App</span>
+                            </button>
+                        </div>
+
+                        <!-- Trust Metrics Row -->
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-gray-100 max-w-lg mx-auto lg:mx-0">
+                            <div>
+                                <div class="font-display font-extrabold text-2xl sm:text-3xl text-brand-charcoal">4,800+</div>
+                                <div class="text-xs sm:text-sm text-gray-500 font-medium">Guts Healed</div>
+                            </div>
+                            <div>
+                                <div class="font-display font-extrabold text-2xl sm:text-3xl text-brand-greenDark">94%</div>
+                                <div class="text-xs sm:text-sm text-gray-500 font-medium">Bloating Relief in 21d</div>
+                            </div>
+                            <div>
+                                <div class="font-display font-extrabold text-2xl sm:text-3xl text-brand-orange">4.9 ★</div>
+                                <div class="text-xs sm:text-sm text-gray-500 font-medium">Client Rating</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Visual Showcase Card -->
+                    <div class="lg:col-span-5">
+                        <div class="relative mx-auto max-w-md">
+                            <!-- Floating Brand Emblem Card -->
+                            <div class="bg-brand-surface rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xl relative">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-12 h-12 rounded-2xl bg-brand-orangeLight flex items-center justify-center text-brand-orange font-display font-extrabold text-lg">
+                                            BS
+                                        </div>
+                                        <div>
+                                            <h3 class="font-bold text-brand-charcoal text-base">Bhagya Sabapathi</h3>
+                                            <p class="text-xs text-gray-500">Founder & Lead Dietitian • M.Sc. Nutrition and Dietetics</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full bg-brand-greenLight text-brand-greenDark text-xs font-bold">Available</span>
+                                </div>
+
+                                <!-- Sample Gut Score & Meal Preview -->
+                                <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-xs mb-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Microbiome Diversity Score</span>
+                                        <span class="text-xs font-extrabold text-brand-greenDark">+28% this month</span>
+                                    </div>
+                                    <div class="w-full bg-gray-100 h-3 rounded-full overflow-hidden mb-2">
+                                        <div class="bg-gradient-to-r from-brand-orange to-brand-green h-full rounded-full" style="width: 84%"></div>
+                                    </div>
+                                    <div class="flex justify-between text-xs text-gray-500 font-medium">
+                                        <span>Baseline: Sensitive</span>
+                                        <span class="text-brand-charcoal font-bold">84 / 100 Optimal</span>
+                                    </div>
+                                </div>
+
+                                <!-- Structured 3-Pillar Pill List -->
+                                <div class="space-y-2.5 mb-6">
+                                    <div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-gray-100">
+                                        <div class="w-8 h-8 rounded-lg bg-brand-greenLight text-brand-greenDark flex items-center justify-center shrink-0">
+                                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                        </div>
+                                        <div class="text-sm">
+                                            <span class="font-bold text-brand-charcoal">Zero Crash Diets:</span>
+                                            <span class="text-gray-600"> Dal, millets, fermented foods & local produce.</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-gray-100">
+                                        <div class="w-8 h-8 rounded-lg bg-brand-orangeLight text-brand-orange flex items-center justify-center shrink-0">
+                                            <i data-lucide="message-square-heart" class="w-4 h-4"></i>
+                                        </div>
+                                        <div class="text-sm">
+                                            <span class="font-bold text-brand-charcoal">Daily App Check-ins:</span>
+                                            <span class="text-gray-600"> Real-time meal feedback & symptom tracking.</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button onclick="openBookingModal('Gut Health & Microbiome Reset')" class="w-full py-3.5 rounded-xl bg-brand-charcoal hover:bg-gray-800 text-white font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                    <span>Start Your Gut Assessment</span>
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-brand-orange"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEET THE FOUNDER & LEAD DIETITIAN SECTION -->
+        <section id="founder" class="py-16 sm:py-20 bg-white border-b border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-brand-surface rounded-3xl p-8 sm:p-12 border border-gray-200/80 shadow-sm">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                        <!-- Founder Monogram & Credentials Card -->
+                        <div class="lg:col-span-4 flex flex-col items-center text-center">
+                            <div class="relative mb-5">
+                                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-brand-orange to-amber-500 text-white font-display font-extrabold text-4xl sm:text-5xl flex items-center justify-center shadow-lg shadow-brand-orange/25">
+                                    BS
+                                </div>
+                                <div class="absolute -bottom-2 -right-2 w-10 h-10 rounded-2xl bg-brand-green text-white flex items-center justify-center shadow-md border-4 border-brand-surface">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <h3 class="font-display font-extrabold text-2xl text-brand-charcoal">Bhagya Sabapathi</h3>
+                            <p class="text-sm font-bold text-brand-greenDark mt-1">M.Sc. Nutrition and Dietetics</p>
+                            <span class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-orangeLight text-brand-orangeDark text-xs font-bold">
+                                Founder & Lead Clinical Dietitian
+                            </span>
+                        </div>
+
+                        <!-- Clinical Philosophy & Expertise -->
+                        <div class="lg:col-span-8 text-center lg:text-left">
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-brand-orange">Meet the Founder</span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-charcoal mt-1.5 mb-4">
+                                Root-Cause Gut Healing Led by Science & Everyday Indian Kitchens
+                            </h2>
+                            <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-6">
+                                Founded by <strong class="text-brand-charcoal">Bhagya Sabapathi, M.Sc. Nutrition and Dietetics</strong>, Gutmora bridges clinical nutrition science with practical, culturally familiar meals. Instead of restrictive fad diets or expensive imported supplements, every protocol is personally crafted to restore gut microbiome balance, calm chronic inflammation, and build lasting metabolic health.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+                                <div class="bg-white p-4 rounded-2xl border border-gray-200/70">
+                                    <div class="w-8 h-8 rounded-lg bg-brand-greenLight text-brand-greenDark flex items-center justify-center mb-2">
+                                        <i data-lucide="microscope" class="w-4 h-4"></i>
+                                    </div>
+                                    <h4 class="font-bold text-xs text-brand-charcoal mb-1">Clinical Precision</h4>
+                                    <p class="text-xs text-gray-500">Biomarker-guided medical nutrition therapy & root-cause assessment.</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-2xl border border-gray-200/70">
+                                    <div class="w-8 h-8 rounded-lg bg-brand-orangeLight text-brand-orange flex items-center justify-center mb-2">
+                                        <i data-lucide="utensils-crossed" class="w-4 h-4"></i>
+                                    </div>
+                                    <h4 class="font-bold text-xs text-brand-charcoal mb-1">Home-Cooked Focus</h4>
+                                    <p class="text-xs text-gray-500">Sustainable Indian & global meal charts tailored to your routine.</p>
+                                </div>
+                                <div class="bg-white p-4 rounded-2xl border border-gray-200/70">
+                                    <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2">
+                                        <i data-lucide="user-check" class="w-4 h-4"></i>
+                                    </div>
+                                    <h4 class="font-bold text-xs text-brand-charcoal mb-1">1-on-1 Mentorship</h4>
+                                    <p class="text-xs text-gray-500">Direct weekly tracking & adjustments with Dt. Bhagya Sabapathi.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPECIALTIES & PROGRAMS GRID -->
+        <section id="programs" class="py-16 sm:py-24 bg-brand-surface">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-brand-orange">Tailored Clinical Programs</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-charcoal mt-2 mb-4">
+                        Targeted Nutrition Plans Built Around Your Biology
+                    </h2>
+                    <p class="text-gray-600 text-base sm:text-lg">
+                        Every Gutmora plan includes an in-depth root-cause evaluation, customized weekly meal charts, and direct chat access inside our client app.
+                    </p>
+                </div>
+
+                <!-- 4 Program Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Card 1: Gut Health & Microbiome Reset -->
+                    <div class="bg-white rounded-3xl p-6 border-2 border-brand-orange shadow-md flex flex-col justify-between relative hover:-translate-y-1 transition-all">
+                        <div class="absolute -top-3.5 right-6 bg-brand-orange text-white text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-xs">
+                            Most Popular
+                        </div>
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-brand-orangeLight text-brand-orange flex items-center justify-center mb-5">
+                                <i data-lucide="sprout" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-brand-greenLight text-brand-greenDark text-xs font-bold">8 Weeks</span>
+                                <span class="text-xs font-semibold text-gray-400">• 4 Consults</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-brand-charcoal mb-2">IBS & Gut Reset</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed mb-5">
+                                Eliminates chronic IBS triggers, sluggish digestion, and dysbiosis using targeted prebiotic & probiotic meal protocols.
+                            </p>
+                            <ul class="space-y-2 text-xs text-gray-600 font-medium mb-6">
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green shrink-0"></i> Food sensitivity elimination & reintroduction</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green shrink-0"></i> Custom Indian & global gut-healing recipes</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green shrink-0"></i> Daily bloat & stool-comfort app tracking</li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-gray-100">
+                            <div class="flex items-baseline justify-between mb-4">
+                                <div>
+                                    <span class="font-display font-extrabold text-2xl text-brand-charcoal">₹4,999</span>
+                                    <span class="text-xs text-gray-400 line-through ml-1">₹6,500</span>
+                                </div>
+                                <span class="text-xs font-semibold text-brand-greenDark">₹625 / week</span>
+                            </div>
+                            <button onclick="openBookingModal('IBS & Gut Reset')" class="w-full py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeDark text-white font-bold text-sm transition-colors cursor-pointer">
+                                Select Plan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: PCOS & Hormonal Balance -->
+                    <div class="bg-white rounded-3xl p-6 border border-gray-200/90 shadow-xs hover:shadow-md flex flex-col justify-between hover:-translate-y-1 transition-all">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-5">
+                                <i data-lucide="sun" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-gray-100 text-gray-700 text-xs font-bold">12 Weeks</span>
+                                <span class="text-xs font-semibold text-gray-400">• 6 Consults</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-brand-charcoal mb-2">PCOS & Hormonal Balance</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed mb-5">
+                                Restore cycle regularity, reduce hormonal acne, and reverse insulin resistance through anti-inflammatory nutrition.
+                            </p>
+                            <ul class="space-y-2 text-xs text-gray-600 font-medium mb-6">
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green shrink-0"></i> Seed cycling & micronutrient replenishment</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green shrink-0"></i> Thyroid & cortisol-friendly morning routines</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green shrink-0"></i> Lab report review with Dt. Bhagya Sabapathi</li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-gray-100">
+                            <div class="flex items-baseline justify-between mb-4">
+                                <div>
+                                    <span class="font-display font-extrabold text-2xl text-brand-charcoal">₹6,999</span>
+                                    <span class="text-xs text-gray-400 line-through ml-1">₹8,500</span>
+                                </div>
+                                <span class="text-xs font-semibold text-brand-greenDark">₹583 / week</span>
+                            </div>
+                            <button onclick="openBookingModal('PCOS & Hormonal Balance')" class="w-full py-3 rounded-xl bg-brand-charcoal hover:bg-gray-800 text-white font-bold text-sm transition-colors cursor-pointer">
+                                Select Plan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Metabolic & Weight Management -->
+                    <div class="bg-white rounded-3xl p-6 border border-gray-200/90 shadow-xs hover:shadow-md flex flex-col justify-between hover:-translate-y-1 transition-all">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-brand-greenLight text-brand-greenDark flex items-center justify-center mb-5">
+                                <i data-lucide="flame" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-gray-100 text-gray-700 text-xs font-bold">12 Weeks</span>
+                                <span class="text-xs font-semibold text-gray-400">• 6 Consults</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-brand-charcoal mb-2">Metabolic & Weight Management</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed mb-5">
+                                Sustainable fat loss and insulin sensitivity optimization without starving, extreme carb-cutting, or rebound weight gain.
+                            </p>
+                            <ul class="space-y-2 text-xs text-gray-600 font-medium mb-6">
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green shrink-0"></i> Personalized macro & circadian meal timing</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green shrink-0"></i> Craving control & blood-sugar steady snacks</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green shrink-0"></i> Bi-weekly body composition reviews</li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-gray-100">
+                            <div class="flex items-baseline justify-between mb-4">
+                                <div>
+                                    <span class="font-display font-extrabold text-2xl text-brand-charcoal">₹6,499</span>
+                                    <span class="text-xs text-gray-400 line-through ml-1">₹8,000</span>
+                                </div>
+                                <span class="text-xs font-semibold text-brand-greenDark">₹541 / week</span>
+                            </div>
+                            <button onclick="openBookingModal('Metabolic & Weight Management')" class="w-full py-3 rounded-xl bg-brand-charcoal hover:bg-gray-800 text-white font-bold text-sm transition-colors cursor-pointer">
+                                Select Plan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Post-Meal Bloating & Acidity Care -->
+                    <div class="bg-white rounded-3xl p-6 border border-gray-200/90 shadow-xs hover:shadow-md flex flex-col justify-between hover:-translate-y-1 transition-all">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
+                                <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-gray-100 text-gray-700 text-xs font-bold">8 Weeks</span>
+                                <span class="text-xs font-semibold text-gray-400">• 4 Consults</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-brand-charcoal mb-2">Post-Meal Bloating & Acidity Care</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed mb-5">
+                                Clinical nutrition therapy to relieve acid reflux, GERD, heaviness after meals, and sluggish enzyme function.
+                            </p>
+                            <ul class="space-y-2 text-xs text-gray-600 font-medium mb-6">
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green shrink-0"></i> Acid-calming meal sequencing & spice balance</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green shrink-0"></i> Gentle gut-lining repair & herbal infusions</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-green shrink-0"></i> Priority dietitian messaging support</li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-gray-100">
+                            <div class="flex items-baseline justify-between mb-4">
+                                <div>
+                                    <span class="font-display font-extrabold text-2xl text-brand-charcoal">₹5,499</span>
+                                    <span class="text-xs text-gray-400 line-through ml-1">₹7,000</span>
+                                </div>
+                                <span class="text-xs font-semibold text-brand-greenDark">₹687 / week</span>
+                            </div>
+                            <button onclick="openBookingModal('Post-Meal Bloating & Acidity Care')" class="w-full py-3 rounded-xl bg-brand-charcoal hover:bg-gray-800 text-white font-bold text-sm transition-colors cursor-pointer">
+                                Select Plan
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS: 3-STEP VISUAL FLOW -->
+        <section class="py-16 sm:py-24 bg-white border-t border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-brand-greenDark">Simple & Structured</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-charcoal mt-2 mb-4">
+                        How Your Gutmora Journey Works
+                    </h2>
+                    <p class="text-gray-600 text-base">
+                        A seamless blend of clinical science and everyday convenience—managed right from your phone.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                    <!-- Connecting Horizontal Line (Desktop) -->
+                    <div class="hidden md:block absolute top-12 left-1/6 right-1/6 h-0.5 bg-gradient-to-r from-brand-orange via-brand-green to-brand-orange opacity-30"></div>
+
+                    <!-- Step 1 -->
+                    <div class="relative bg-brand-surface rounded-3xl p-8 border border-gray-200/70 text-center">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-orange text-white font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-6 shadow-md shadow-brand-orange/20 relative z-10">
+                            01
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-brand-charcoal mb-3">Comprehensive Gut & Lifestyle Assessment</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Share your digestion history, blood work, sleep patterns, and regional food preferences so we uncover root triggers—not just symptoms.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative bg-brand-surface rounded-3xl p-8 border border-gray-200/70 text-center">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-green text-white font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-6 shadow-md shadow-brand-green/20 relative z-10">
+                            02
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-brand-charcoal mb-3">Custom Meal Plan & 1-on-1 Consult</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Meet your dedicated dietitian on video call and receive an easy-to-follow weekly meal blueprint tailored to your kitchen and schedule.
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative bg-brand-surface rounded-3xl p-8 border border-gray-200/70 text-center">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-charcoal text-white font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-6 shadow-md relative z-10">
+                            03
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-brand-charcoal mb-3">Daily Tracking & Weekly Adjustments</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Log meals, hydration, and gut comfort inside the Gutmora App. Your dietitian refines your plan every week as your gut heals.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bottom Banner CTA -->
+                <div class="mt-16 bg-brand-charcoal rounded-3xl p-8 sm:p-12 text-center sm:text-left flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl">
+                    <div class="max-w-xl">
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-orange/20 text-brand-orange text-xs font-bold mb-3">Curious about the client experience?</span>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-2">
+                            Test-Drive the Gutmora Client App Right Now
+                        </h3>
+                        <p class="text-gray-300 text-sm sm:text-base">
+                            Explore how your clients check off daily Indian & global meals, log water intake, rate their gut comfort, and chat directly with their dietitian.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
+                        <button onclick="switchView('app')" class="px-6 py-4 rounded-2xl bg-brand-green hover:bg-brand-greenDark text-white font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-brand-green/20">
+                            <i data-lucide="smartphone" class="w-5 h-5"></i>
+                            <span>Launch Client App Prototype</span>
+                        </button>
+                        <button onclick="openBookingModal('Gut Health & Microbiome Reset')" class="px-6 py-4 rounded-2xl bg-white hover:bg-gray-100 text-brand-charcoal font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Book Consult</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="bg-brand-surface border-t border-gray-200 py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+                <div class="flex flex-col sm:flex-row items-center gap-2">
+                    <span class="font-display font-extrabold text-xl text-brand-charcoal">Gutm<span class="text-brand-green">o</span>ra</span>
+                    <span class="text-xs text-gray-500">• Founded by <strong class="text-brand-charcoal">Bhagya Sabapathi</strong>, M.Sc. Nutrition and Dietetics</span>
+                </div>
+                <p class="text-xs text-gray-500">© 2026 Gutmora Clinical Nutrition. All rights reserved.</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: CLIENT APP PROTOTYPE (MOBILE-FIRST INTERACTIVE DASHBOARD)     -->
+    <!-- ===================================================================== -->
+    <section id="view-app" class="hidden view-transition py-6 sm:py-10 px-3 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+            
+            <!-- Context Banner for Founder Previewing the App -->
+            <div class="mb-6 bg-white border border-gray-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-brand-greenLight text-brand-greenDark flex items-center justify-center shrink-0">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </span>
+                    <div>
+                        <h2 class="text-sm font-bold text-brand-charcoal">Gutmora Client App Prototype • Care by Dt. Bhagya Sabapathi</h2>
+                        <p class="text-xs text-gray-500">Tap meals to log calories, add water glasses, slide your gut comfort score, or message Dt. Bhagya Sabapathi.</p>
+                    </div>
+                </div>
+                <button onclick="switchView('website')" class="text-xs font-bold text-brand-orange hover:underline flex items-center gap-1 shrink-0 cursor-pointer">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    <span>Back to Brand Website</span>
+                </button>
+            </div>
+
+            <!-- Simulated Mobile / Tablet App Frame -->
+            <div class="max-w-md mx-auto bg-white rounded-[2.25rem] border-[6px] border-brand-charcoal shadow-2xl overflow-hidden flex flex-col min-h-[760px]">
+                
+                <!-- App Top Status & Greeting Header -->
+                <div class="bg-brand-charcoal text-white px-5 pt-5 pb-6 rounded-b-3xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-orange to-amber-400 flex items-center justify-center font-display font-extrabold text-white text-sm shadow-sm">
+                                RK
+                            </div>
+                            <div>
+                                <p class="text-[11px] text-gray-400 font-medium">Week 3 • Care by Dt. Bhagya Sabapathi</p>
+                                <h3 class="font-display font-bold text-base leading-tight">Hi, Rohan Kulkarni 👋</h3>
+                            </div>
+                        </div>
+                        <button onclick="openBookingModal('Follow-Up Video Call (15 Mins)')" title="Schedule Follow-up" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors relative cursor-pointer">
+                            <i data-lucide="bell" class="w-4 h-4"></i>
+                            <span class="w-2 h-2 rounded-full bg-brand-orange absolute top-1.5 right-1.5"></span>
+                        </button>
+                    </div>
+
+                    <!-- Daily Macro & Calorie Progress Bar -->
+                    <div class="bg-white/10 backdrop-blur-xs rounded-2xl p-3.5 border border-white/10">
+                        <div class="flex items-center justify-between text-xs mb-1.5">
+                            <span class="text-gray-300 font-medium">Daily Nourishment Target</span>
+                            <span class="font-bold text-white"><span id="cal-consumed">780</span> / 1,650 kcal</span>
+                        </div>
+                        <div class="w-full bg-gray-700 h-2.5 rounded-full overflow-hidden mb-3">
+                            <div id="cal-progress-bar" class="bg-gradient-to-r from-brand-orange to-brand-green h-full rounded-full transition-all duration-300" style="width: 47%"></div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-black/25 rounded-xl py-1.5 px-2">
+                                <div class="text-[10px] text-gray-400">Protein</div>
+                                <div class="text-xs font-bold text-brand-green" id="macro-protein">42g / 85g</div>
+                            </div>
+                            <div class="bg-black/25 rounded-xl py-1.5 px-2">
+                                <div class="text-[10px] text-gray-400">Prebiotic Fiber</div>
+                                <div class="text-xs font-bold text-brand-orange" id="macro-fiber">16g / 30g</div>
+                            </div>
+                            <div class="bg-black/25 rounded-xl py-1.5 px-2">
+                                <div class="text-[10px] text-gray-400">Gut Streak</div>
+                                <div class="text-xs font-bold text-white">18 Days 🔥</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- App Body Content Area (Switchable between Tracker Tab and Dietitian Chat & Plan Tab) -->
+                <div class="flex-1 bg-brand-surface px-4 py-5 overflow-y-auto space-y-5">
+                    
+                    <!-- TAB 1: DAILY NUTRITION & GUT TRACKER -->
+                    <div id="app-tab-tracker" class="space-y-5">
+                        
+                        <!-- Hydration Counter Card -->
+                        <div class="bg-white rounded-2xl p-4 border border-gray-200/80 shadow-2xs">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                                        <i data-lucide="droplets" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-brand-charcoal">Hydration & Herbal Infusions</h4>
+                                        <p class="text-xs text-gray-500"><span id="water-count" class="font-bold text-sky-600">5</span> of 8 glasses (250ml each)</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="updateWater(-1)" class="w-8 h-8 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold flex items-center justify-center transition-colors cursor-pointer" aria-label="Remove water">-</button>
+                                    <button onclick="updateWater(1)" class="px-3 h-8 rounded-xl bg-brand-orange hover:bg-brand-orangeDark text-white text-xs font-bold flex items-center gap-1 shadow-xs transition-colors cursor-pointer">
+                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                        <span>1 Glass</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Visual Water Droplet Pills -->
+                            <div id="water-glasses-visual" class="grid grid-cols-8 gap-1.5">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Daily Gut Comfort & Bloating Check-in Slider -->
+                        <div class="bg-white rounded-2xl p-4 border border-gray-200/80 shadow-2xs">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-bold text-sm text-brand-charcoal flex items-center gap-1.5">
+                                    <i data-lucide="smile" class="w-4 h-4 text-brand-green"></i>
+                                    <span>Post-Meal Gut Comfort Check-in</span>
+                                </h4>
+                                <span id="gut-mood-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-greenLight text-brand-greenDark">
+                                    Light & Calm (8/10)
+                                </span>
+                            </div>
+                            <p class="text-xs text-gray-500 mb-3">Slide to log bloating, acidity & energy levels for Dt. Bhagya Sabapathi:</p>
+                            <input type="range" id="gut-comfort-slider" min="1" max="10" value="8" oninput="updateGutMood(this.value)" class="w-full">
+                            <div class="flex justify-between text-[10px] font-semibold text-gray-400 mt-1.5">
+                                <span>1 • Bloated / Heavy</span>
+                                <span>5 • Neutral</span>
+                                <span>10 • Light & Energized</span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Daily Meal Checklist -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2.5 px-1">
+                                <h4 class="font-display font-bold text-sm text-brand-charcoal">Today's Gut-Healing Meal Plan</h4>
+                                <span id="meals-completed-label" class="text-xs font-bold text-brand-greenDark">2 / 5 Logged</span>
+                            </div>
+
+                            <div id="meal-list-container" class="space-y-2.5">
+                                <!-- Meal Items Rendered Dynamically via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: DIETITIAN CHAT & WEEKLY PLAN -->
+                    <div id="app-tab-dietitian" class="hidden space-y-4">
+                        
+                        <!-- Assigned Dietitian Header Card -->
+                        <div class="bg-white rounded-2xl p-4 border border-gray-200/80 shadow-2xs">
+                            <div class="flex items-center justify-between gap-3 mb-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-2xl bg-brand-orangeLight text-brand-orange font-display font-extrabold flex items-center justify-center text-base">
+                                        BS
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center gap-1.5">
+                                            <h4 class="font-bold text-sm text-brand-charcoal">Dt. Bhagya Sabapathi</h4>
+                                            <span class="w-2 h-2 rounded-full bg-brand-green"></span>
+                                        </div>
+                                        <p class="text-[11px] text-gray-500">Founder • M.Sc. Nutrition and Dietetics</p>
+                                    </div>
+                                </div>
+                                <button onclick="openBookingModal('Follow-Up Video Call (15 Mins)')" class="px-3 py-2 rounded-xl bg-brand-orangeLight hover:bg-brand-orange text-brand-orange hover:text-white text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                                    <span>Reschedule Call</span>
+                                </button>
+                            </div>
+
+                            <!-- Weekly Diet Chart Quick Preview / Download -->
+                            <div class="bg-brand-surface rounded-xl p-3 border border-gray-200/70 flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-lg bg-brand-greenLight text-brand-greenDark flex items-center justify-center">
+                                        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-bold text-brand-charcoal">Week_3_Microbiome_Chart.pdf</div>
+                                        <div class="text-[11px] text-gray-500">Prescribed by Dt. Bhagya Sabapathi</div>
+                                    </div>
+                                </div>
+                                <button onclick="toggleWeeklyChartPreview()" class="px-2.5 py-1.5 rounded-lg bg-white border border-gray-200 hover:border-brand-green text-xs font-bold text-brand-charcoal transition-colors cursor-pointer">
+                                    <span id="chart-toggle-text">View Chart</span>
+                                </button>
+                            </div>
+
+                            <!-- Collapsible Weekly Diet Chart Summary -->
+                            <div id="weekly-chart-drawer" class="hidden mt-3 pt-3 border-t border-gray-100 text-xs space-y-2">
+                                <div class="font-bold text-brand-charcoal">Phase 2 Gut Protocol (Dt. Bhagya Sabapathi):</div>
+                                <div class="p-2.5 rounded-xl bg-emerald-50/70 text-gray-700 space-y-1">
+                                    <p><strong class="text-brand-greenDark">Morning Ritual:</strong> Warm jeera-ajwain water + 5 soaked almonds.</p>
+                                    <p><strong class="text-brand-greenDark">Probiotic Boost:</strong> 1 bowl homemade curd or kanji with lunch.</p>
+                                    <p><strong class="text-brand-orangeDark">Avoid This Week:</strong> Raw cruciferous salads after 7 PM & refined sugar.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Dietitian Messaging Thread -->
+                        <div class="bg-white rounded-2xl border border-gray-200/80 shadow-2xs flex flex-col h-[340px]">
+                            <div class="px-4 py-2.5 border-b border-gray-100 flex items-center justify-between">
+                                <span class="text-xs font-bold text-gray-500">Direct Care Chat</span>
+                                <span class="text-[11px] text-brand-greenDark font-semibold">Replies within 2 hrs</span>
+                            </div>
+
+                            <div id="chat-messages-container" class="flex-1 p-3.5 overflow-y-auto space-y-3 text-xs">
+                                <!-- Incoming Message -->
+                                <div class="flex flex-col items-start max-w-[85%]">
+                                    <div class="bg-gray-100 text-brand-charcoal rounded-2xl rounded-tl-sm px-3.5 py-2.5 leading-relaxed">
+                                        Good morning Rohan! Saw your gut comfort score hit 8/10 yesterday. How did the moong dal chilla sit with your stomach?
+                                    </div>
+                                    <span class="text-[10px] text-gray-400 mt-1 ml-1">Dt. Bhagya Sabapathi • 9:15 AM</span>
+                                </div>
+
+                                <!-- Outgoing Message -->
+                                <div class="flex flex-col items-end ml-auto max-w-[85%]">
+                                    <div class="bg-brand-charcoal text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 leading-relaxed">
+                                        Felt super light! Zero afternoon bloating after adding the roasted jeera buttermilk.
+                                    </div>
+                                    <span class="text-[10px] text-gray-400 mt-1 mr-1">You • 9:42 AM</span>
+                                </div>
+
+                                <!-- Incoming Message -->
+                                <div class="flex flex-col items-start max-w-[85%]">
+                                    <div class="bg-brand-greenLight/70 border border-brand-green/20 text-brand-charcoal rounded-2xl rounded-tl-sm px-3.5 py-2.5 leading-relaxed">
+                                        That's a great sign your digestive enzymes are responding well. Keep your water intake at 8 glasses today! 🌿
+                                    </div>
+                                    <span class="text-[10px] text-gray-400 mt-1 ml-1">Dt. Bhagya Sabapathi • 10:05 AM</span>
+                                </div>
+                            </div>
+
+                            <!-- Chat Input Box -->
+                            <form onsubmit="sendChatMessage(event)" class="p-2.5 border-t border-gray-100 flex items-center gap-2">
+                                <input type="text" id="chat-input" placeholder="Ask about a meal swap or symptom..." class="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-brand-orange">
+                                <button type="submit" class="w-9 h-9 rounded-xl bg-brand-orange hover:bg-brand-orangeDark text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- App Bottom Navigation Bar -->
+                <div class="bg-white border-t border-gray-200 px-6 py-3 flex items-center justify-around">
+                    <button id="nav-tab-tracker" onclick="switchAppTab('tracker')" class="flex flex-col items-center gap-1 text-brand-orange font-bold text-xs cursor-pointer">
+                        <i data-lucide="utensils" class="w-5 h-5"></i>
+                        <span>Daily Tracker</span>
+                    </button>
+                    <button id="nav-tab-dietitian" onclick="switchAppTab('dietitian')" class="flex flex-col items-center gap-1 text-gray-400 hover:text-brand-charcoal font-bold text-xs transition-colors cursor-pointer relative">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        <span>Dietitian & Plan</span>
+                        <span class="w-2 h-2 rounded-full bg-brand-green absolute top-0 right-3"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE CONSULTATION BOOKING MODAL                                -->
+    <!-- ===================================================================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-charcoal/60 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gray-100 relative view-transition my-auto">
+            
+            <!-- Close Button -->
+            <button onclick="closeBookingModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center transition-colors cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Booking Form State -->
+            <div id="booking-form-container">
+                <div class="flex items-center gap-2.5 mb-2">
+                    <span class="w-8 h-8 rounded-xl bg-brand-orangeLight text-brand-orange flex items-center justify-center">
+                        <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+                    </span>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-brand-orange">1-on-1 Clinical Consultation</span>
+                </div>
+                <h3 class="font-display font-extrabold text-2xl text-brand-charcoal mb-1">Book Your Gutmora Session</h3>
+                <p class="text-xs sm:text-sm text-gray-500 mb-6">Select your program, preferred date & time slot to reserve your specialist.</p>
+
+                <form onsubmit="submitBooking(event)" class="space-y-4">
+                    <!-- Package Selector -->
+                    <div>
+                        <label class="block text-xs font-bold text-brand-charcoal mb-1.5">Selected Program / Consultation</label>
+                        <select id="booking-package" class="w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm font-semibold text-brand-charcoal focus:outline-none focus:border-brand-orange">
+                            <option value="IBS & Gut Reset">IBS & Gut Reset (8 Weeks - ₹4,999)</option>
+                            <option value="PCOS & Hormonal Balance">PCOS & Hormonal Balance (12 Weeks - ₹6,999)</option>
+                            <option value="Metabolic & Weight Management">Metabolic & Weight Management (12 Weeks - ₹6,499)</option>
+                            <option value="Post-Meal Bloating & Acidity Care">Post-Meal Bloating & Acidity Care (8 Weeks - ₹5,499)</option>
+                            <option value="Follow-Up Video Call (15 Mins)">Follow-Up Review with Dt. Bhagya Sabapathi</option>
+                        </select>
+                    </div>
+
+                    <!-- Date & Time Slot Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-brand-charcoal mb-1.5">Preferred Date</label>
+                            <input type="date" id="booking-date" required class="w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm font-medium text-brand-charcoal focus:outline-none focus:border-brand-orange">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-brand-charcoal mb-1.5">Time Slot (IST)</label>
+                            <select id="booking-time" class="w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm font-medium text-brand-charcoal focus:outline-none focus:border-brand-orange">
+                                <option value="10:30 AM">10:30 AM - Morning</option>
+                                <option value="01:00 PM">01:00 PM - Afternoon</option>
+                                <option value="05:30 PM">05:30 PM - Evening</option>
+                                <option value="07:30 PM">07:30 PM - Post-Work</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Client Name & Phone/Email -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-brand-charcoal mb-1.5">Your Full Name</label>
+                            <input type="text" id="booking-name" required placeholder="e.g., Priya Nair" class="w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-orange">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-brand-charcoal mb-1.5">WhatsApp / Phone</label>
+                            <input type="tel" id="booking-phone" required placeholder="+91 98765 43210" class="w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-orange">
+                        </div>
+                    </div>
+
+                    <!-- Health Goals -->
+                    <div>
+                        <label class="block text-xs font-bold text-brand-charcoal mb-1.5">Primary Health & Gut Goals</label>
+                        <textarea id="booking-goals" rows="2" placeholder="Tell us about bloating, acidity, energy crashes, PCOS, or weight goals..." class="w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-orange"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-brand-orange hover:bg-brand-orangeDark text-white font-bold text-sm shadow-lg shadow-brand-orange/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Confirm Consultation Slot</span>
+                        <i data-lucide="check-circle" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Booking Confirmation State -->
+            <div id="booking-success-container" class="hidden text-center py-6">
+                <div class="w-16 h-16 rounded-full bg-brand-greenLight text-brand-greenDark flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                </div>
+                <h3 class="font-display font-extrabold text-2xl text-brand-charcoal mb-2">Consultation Confirmed!</h3>
+                <p class="text-sm text-gray-600 mb-6" id="booking-confirmation-summary">
+                    Your session has been scheduled. We've sent your pre-consultation gut questionnaire to your WhatsApp.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button onclick="closeBookingModal(); switchView('app');" class="px-5 py-3 rounded-xl bg-brand-green hover:bg-brand-greenDark text-white font-bold text-xs transition-colors cursor-pointer">
+                        Open Client App Dashboard
+                    </button>
+                    <button onclick="closeBookingModal()" class="px-5 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-brand-charcoal font-bold text-xs transition-colors cursor-pointer">
+                        Done
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE APPLICATION LOGIC                                         -->
+    <!-- ===================================================================== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Set default booking date to tomorrow
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const dateInput = document.getElementById('booking-date');
+        if (dateInput) {
+            dateInput.value = tomorrow.toISOString().split('T')[0];
+            dateInput.min = new Date().toISOString().split('T')[0];
+        }
+
+        // -------------------------------------------------------------------
+        // 1. TOP-LEVEL VIEW SWITCHER (Brand Website vs. Client App Prototype)
+        // -------------------------------------------------------------------
+        function switchView(viewName) {
+            const websiteView = document.getElementById('view-website');
+            const appView = document.getElementById('view-app');
+            const btnWebsite = document.getElementById('btn-view-website');
+            const btnApp = document.getElementById('btn-view-app');
+
+            if (viewName === 'website') {
+                websiteView.classList.remove('hidden');
+                appView.classList.add('hidden');
+                
+                btnWebsite.classList.add('bg-white', 'text-brand-charcoal', 'shadow-sm');
+                btnWebsite.classList.remove('text-gray-600');
+                
+                btnApp.classList.remove('bg-white', 'text-brand-charcoal', 'shadow-sm');
+                btnApp.classList.add('text-gray-600');
+            } else {
+                websiteView.classList.add('hidden');
+                appView.classList.remove('hidden');
+
+                btnApp.classList.add('bg-white', 'text-brand-charcoal', 'shadow-sm');
+                btnApp.classList.remove('text-gray-600');
+
+                btnWebsite.classList.remove('bg-white', 'text-brand-charcoal', 'shadow-sm');
+                btnWebsite.classList.add('text-gray-600');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // -------------------------------------------------------------------
+        // 2. BOOKING MODAL CONTROLS & FORM SUBMISSION
+        // -------------------------------------------------------------------
+        function openBookingModal(selectedPlan) {
+            const modal = document.getElementById('booking-modal');
+            const formContainer = document.getElementById('booking-form-container');
+            const successContainer = document.getElementById('booking-success-container');
+            const packageSelect = document.getElementById('booking-package');
+
+            if (selectedPlan && packageSelect) {
+                packageSelect.value = selectedPlan;
+            }
+
+            formContainer.classList.remove('hidden');
+            successContainer.classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitBooking(event) {
+            event.preventDefault();
+            const pkg = document.getElementById('booking-package').value;
+            const date = document.getElementById('booking-date').value;
+            const time = document.getElementById('booking-time').value;
+            const name = document.getElementById('booking-name').value || 'Client';
+
+            const summaryEl = document.getElementById('booking-confirmation-summary');
+            summaryEl.innerHTML = `Thank you, <strong class="text-brand-charcoal">${name}</strong>! Your <strong class="text-brand-orange">${pkg}</strong> consultation with <strong class="text-brand-charcoal">Dt. Bhagya Sabapathi (M.Sc. Nutrition and Dietetics)</strong> is booked for <strong class="text-brand-charcoal">${date} at ${time}</strong>.`;
+
+            document.getElementById('booking-form-container').classList.add('hidden');
+            document.getElementById('booking-success-container').classList.remove('hidden');
+        }
+
+        // -------------------------------------------------------------------
+        // 3. CLIENT APP: MEAL CHECKLIST, CALORIES, MACROS & WATER TRACKER
+        // -------------------------------------------------------------------
+        const dailyMeals = [
+            {
+                id: 'meal-1',
+                slot: 'Breakfast • 8:30 AM',
+                title: '2 Moong Dal Chillas + Mint Curd Dip',
+                tag: 'High Protein • Gut Gentle',
+                calories: 340,
+                protein: 18,
+                fiber: 7,
+                completed: true
+            },
+            {
+                id: 'meal-2',
+                slot: 'Mid-Morning • 11:15 AM',
+                title: '1 Bowl Papaya + Chia & Pumpkin Seeds',
+                tag: 'Digestive Enzymes',
+                calories: 160,
+                protein: 5,
+                fiber: 6,
+                completed: true
+            },
+            {
+                id: 'meal-3',
+                slot: 'Lunch • 1:30 PM',
+                title: 'Hand-pounded Rice, Palak Dal, Bhindi & Jeera Chaas',
+                tag: 'Probiotic + Prebiotic',
+                calories: 520,
+                protein: 24,
+                fiber: 9,
+                completed: false
+            },
+            {
+                id: 'meal-4',
+                slot: 'Evening Snack • 5:00 PM',
+                title: 'Roasted Makhana + Ginger-Fennel Herbal Tea',
+                tag: 'Anti-Bloating',
+                calories: 150,
+                protein: 4,
+                fiber: 3,
+                completed: false
+            },
+            {
+                id: 'meal-5',
+                slot: 'Dinner • 7:45 PM',
+                title: 'Jowar Roti + Bottle Gourd (Lauki) & Paneer Bhurji',
+                tag: 'Light Night Recovery',
+                calories: 480,
+                protein: 34,
+                fiber: 5,
+                completed: false
+            }
+        ];
+
+        function renderMealsAndMacros() {
+            const container = document.getElementById('meal-list-container');
+            container.innerHTML = '';
+
+            let totalCal = 0;
+            let totalPro = 0;
+            let totalFib = 0;
+            let completedCount = 0;
+
+            dailyMeals.forEach((meal) => {
+                if (meal.completed) {
+                    totalCal += meal.calories;
+                    totalPro += meal.protein;
+                    totalFib += meal.fiber;
+                    completedCount++;
+                }
+
+                const card = document.createElement('div');
+                card.onclick = () => toggleMeal(meal.id);
+                card.className = `p-3.5 rounded-2xl border transition-all cursor-pointer flex items-start gap-3 ${
+                    meal.completed
+                        ? 'bg-brand-greenLight/40 border-brand-green/40'
+                        : 'bg-white border-gray-200/80 hover:border-brand-orange/50'
+                }`;
+
+                card.innerHTML = `
+                    <div class="mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                        meal.completed
+                            ? 'bg-brand-green text-white'
+                            : 'border-2 border-gray-300 bg-white'
+                    }">
+                        ${meal.completed ? '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2 mb-0.5">
+                            <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wide">${meal.slot}</span>
+                            <span class="text-[11px] font-extrabold ${meal.completed ? 'text-brand-greenDark' : 'text-gray-500'}">${meal.calories} kcal</span>
+                        </div>
+                        <h5 class="text-xs sm:text-sm font-bold text-brand-charcoal leading-snug ${meal.completed ? 'line-through opacity-75' : ''}">${meal.title}</h5>
+                        <span class="inline-block mt-1.5 px-2 py-0.5 rounded-md text-[10px] font-bold ${
+                            meal.completed ? 'bg-brand-green/15 text-brand-greenDark' : 'bg-brand-orangeLight text-brand-orangeDark'
+                        }">${meal.tag}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            // Update Top Calorie & Macro Progress
+            document.getElementById('cal-consumed').textContent = totalCal.toLocaleString();
+            const pct = Math.min(100, Math.round((totalCal / 1650) * 100));
+            document.getElementById('cal-progress-bar').style.width = `${pct}%`;
+            document.getElementById('macro-protein').textContent = `${totalPro}g / 85g`;
+            document.getElementById('macro-fiber').textContent = `${totalFib}g / 30g`;
+            document.getElementById('meals-completed-label').textContent = `${completedCount} / ${dailyMeals.length} Logged`;
+        }
+
+        function toggleMeal(mealId) {
+            const target = dailyMeals.find(m => m.id === mealId);
+            if (target) {
+                target.completed = !target.completed;
+                renderMealsAndMacros();
+            }
+        }
+
+        // Hydration Logic
+        let waterGlasses = 5;
+        const maxGlasses = 8;
+
+        function renderWater() {
+            document.getElementById('water-count').textContent = waterGlasses;
+            const visualContainer = document.getElementById('water-glasses-visual');
+            visualContainer.innerHTML = '';
+
+            for (let i = 1; i <= maxGlasses; i++) {
+                const pill = document.createElement('div');
+                pill.onclick = () => {
+                    waterGlasses = i;
+                    renderWater();
+                };
+                pill.className = `h-2.5 rounded-full cursor-pointer transition-all ${
+                    i <= waterGlasses ? 'bg-sky-500' : 'bg-gray-200'
+                }`;
+                visualContainer.appendChild(pill);
+            }
+        }
+
+        function updateWater(delta) {
+            waterGlasses = Math.max(0, Math.min(maxGlasses, waterGlasses + delta));
+            renderWater();
+        }
+
+        // Gut Comfort Mood Slider Logic
+        function updateGutMood(val) {
+            const badge = document.getElementById('gut-mood-badge');
+            const score = parseInt(val, 10);
+
+            if (score <= 3) {
+                badge.textContent = `Bloated / Sluggish (${score}/10)`;
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-50 text-red-600';
+            } else if (score <= 6) {
+                badge.textContent = `Mildly Settling (${score}/10)`;
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700';
+            } else {
+                badge.textContent = `Light & Calm (${score}/10)`;
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-greenLight text-brand-greenDark';
+            }
+        }
+
+        // -------------------------------------------------------------------
+        // 4. CLIENT APP: BOTTOM TAB NAVIGATION & DIETITIAN CHAT
+        // -------------------------------------------------------------------
+        function switchAppTab(tabName) {
+            const trackerTab = document.getElementById('app-tab-tracker');
+            const dietitianTab = document.getElementById('app-tab-dietitian');
+            const navTracker = document.getElementById('nav-tab-tracker');
+            const navDietitian = document.getElementById('nav-tab-dietitian');
+
+            if (tabName === 'tracker') {
+                trackerTab.classList.remove('hidden');
+                dietitianTab.classList.add('hidden');
+                navTracker.classList.add('text-brand-orange');
+                navTracker.classList.remove('text-gray-400');
+                navDietitian.classList.remove('text-brand-orange');
+                navDietitian.classList.add('text-gray-400');
+            } else {
+                trackerTab.classList.add('hidden');
+                dietitianTab.classList.remove('hidden');
+                navDietitian.classList.add('text-brand-orange');
+                navDietitian.classList.remove('text-gray-400');
+                navTracker.classList.remove('text-brand-orange');
+                navTracker.classList.add('text-gray-400');
+            }
+        }
+
+        function toggleWeeklyChartPreview() {
+            const drawer = document.getElementById('weekly-chart-drawer');
+            const toggleText = document.getElementById('chart-toggle-text');
+            if (drawer.classList.contains('hidden')) {
+                drawer.classList.remove('hidden');
+                toggleText.textContent = 'Hide Chart';
+            } else {
+                drawer.classList.add('hidden');
+                toggleText.textContent = 'View Chart';
+            }
+        }
+
+        function sendChatMessage(event) {
+            event.preventDefault();
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const container = document.getElementById('chat-messages-container');
+
+            // Append User Message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'flex flex-col items-end ml-auto max-w-[85%]';
+            userMsg.innerHTML = `
+                <div class="bg-brand-charcoal text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 leading-relaxed">
+                    ${text}
+                </div>
+                <span class="text-[10px] text-gray-400 mt-1 mr-1">You • Just now</span>
+            `;
+            container.appendChild(userMsg);
+            input.value = '';
+            container.scrollTop = container.scrollHeight;
+
+            // Simulated Dietitian Smart Auto-Reply
+            setTimeout(() => {
+                const replyMsg = document.createElement('div');
+                replyMsg.className = 'flex flex-col items-start max-w-[85%]';
+                replyMsg.innerHTML = `
+                    <div class="bg-gray-100 text-brand-charcoal rounded-2xl rounded-tl-sm px-3.5 py-2.5 leading-relaxed">
+                        Got it! I've noted that in your Week 3 chart. Keep prioritizing warm, cooked meals today and I'll review this before our next check-in. 🌿
+                    </div>
+                    <span class="text-[10px] text-gray-400 mt-1 ml-1">Dt. Bhagya Sabapathi • Just now</span>
+                `;
+                container.appendChild(replyMsg);
+                container.scrollTop = container.scrollHeight;
+            }, 700);
+        }
+
+        // Initial Render on Page Load
+        renderMealsAndMacros();
+        renderWater();
+    </script>
+</body>
+</html>
